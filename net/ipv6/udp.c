@@ -223,7 +223,7 @@ struct sock *__udp6_lib_lookup(struct net *net,
 					  &in6addr_any, hnum, dif, sdif,
 					  hslot2, skb);
 	}
-	if (unlikely(IS_ERR(result)))
+	if (IS_ERR(result))
 		return NULL;
 	return result;
 }
