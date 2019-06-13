@@ -117,4 +117,6 @@
 
 #define SO_BINDTOIFINDEX	62
 
+#define SO_DETACH_REUSEPORT_BPF	68
+
 #endif /* _UAPI_ASM_SOCKET_H */

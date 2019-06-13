@@ -112,4 +112,6 @@
 
 #define SO_BINDTOIFINDEX	62
 
+#define SO_DETACH_REUSEPORT_BPF	68
+
 #endif /* __ASM_GENERIC_SOCKET_H */
