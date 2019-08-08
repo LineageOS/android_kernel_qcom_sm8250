@@ -352,8 +352,8 @@ static int tls_push_data(struct sock *sk,
 {
 	struct tls_context *tls_ctx = tls_get_ctx(sk);
 	struct tls_offload_context_tx *ctx = tls_offload_ctx_tx(tls_ctx);
-	int tls_push_record_flags = flags | MSG_SENDPAGE_NOTLAST;
 	struct tls_record_info *record = ctx->open_record;
+	int tls_push_record_flags;
 	struct page_frag *pfrag;
 	size_t orig_size = size;
 	u32 max_open_record_len;
@@ -368,6 +368,9 @@ static int tls_push_data(struct sock *sk,
 
 	if (sk->sk_err)
 		return -sk->sk_err;
+
+	flags |= MSG_SENDPAGE_DECRYPTED;
+	tls_push_record_flags = flags | MSG_SENDPAGE_NOTLAST;
 
 	timeo = sock_sndtimeo(sk, flags & MSG_DONTWAIT);
 	rc = tls_complete_pending_work(sk, tls_ctx, flags, &timeo);
@@ -577,7 +580,8 @@ void tls_device_write_space(struct sock *sk, struct tls_context *ctx)
 
 		sk->sk_allocation = GFP_ATOMIC;
 		rc = tls_push_partial_record(sk, ctx,
-					     MSG_DONTWAIT | MSG_NOSIGNAL);
+					     MSG_DONTWAIT | MSG_NOSIGNAL |
+					     MSG_SENDPAGE_DECRYPTED);
 		sk->sk_allocation = sk_allocation;
 	}
 

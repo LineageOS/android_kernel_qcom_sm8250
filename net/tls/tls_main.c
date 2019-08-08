@@ -690,6 +690,17 @@ out:
 	return rc;
 }
 
+static void tls_update(struct sock *sk, struct proto *p)
+{
+	struct tls_context *ctx;
+
+	ctx = tls_get_ctx(sk);
+	if (likely(ctx))
+		ctx->sk_proto_close = p->close;
+	else
+		sk->sk_prot = p;
+}
+
 void tls_register_device(struct tls_device *device)
 {
 	mutex_lock(&device_mutex);
@@ -712,6 +723,7 @@ static struct tcp_ulp_ops tcp_tls_ulp_ops __read_mostly = {
 	.user_visible		= true,
 	.owner			= THIS_MODULE,
 	.init			= tls_init,
+	.update			= tls_update,
 };
 
 static int __init tls_register(void)
