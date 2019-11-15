@@ -5152,8 +5152,7 @@ int register_ftrace_direct(unsigned long ip, unsigned long addr)
 			free_hash = NULL;
 		}
 	} else {
-		if (!direct->count)
-			direct->count++;
+		direct->count++;
 	}
  out_unlock:
 	mutex_unlock(&direct_mutex);
