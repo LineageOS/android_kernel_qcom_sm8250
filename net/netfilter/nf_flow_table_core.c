@@ -42,7 +42,7 @@ flow_offload_fill_dir(struct flow_offload *flow, struct nf_conn *ct,
 	case NFPROTO_IPV6:
 		ft->src_v6 = ctt->src.u3.in6;
 		ft->dst_v6 = ctt->dst.u3.in6;
-		ft->mtu = ip6_dst_mtu_forward(dst);
+		ft->mtu = ip6_dst_mtu_maybe_forward(dst, true);
 		break;
 	}
 
