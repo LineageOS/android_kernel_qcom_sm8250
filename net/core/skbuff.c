@@ -657,7 +657,7 @@ void skb_release_head_state(struct sk_buff *skb)
 	skb_dst_drop(skb);
 	secpath_reset(skb);
 	if (skb->destructor) {
-		WARN_ON(in_irq());
+		WARN_ON(in_hardirq());
 		skb->destructor(skb);
 	}
 #if IS_ENABLED(CONFIG_NF_CONNTRACK)
