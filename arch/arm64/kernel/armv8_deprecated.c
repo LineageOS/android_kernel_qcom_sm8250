@@ -300,7 +300,7 @@ do {								\
 	"	.align		2\n"				\
 	"4:	mov		%w0, %w6\n"			\
 	"	b		3b\n"				\
-	"	.popsection"					\
+	"	.popsection\n"					\
 	_ASM_EXTABLE(0b, 4b)					\
 	_ASM_EXTABLE(1b, 4b)					\
 	: "=&r" (res), "+r" (data), "=&r" (temp), "=&r" (temp2)	\
