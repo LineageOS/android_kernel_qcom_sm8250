@@ -14200,6 +14200,7 @@ skip_full_check:
 
 	env->verification_time = ktime_get_ns() - start_time;
 	print_verification_stats(env);
+	env->prog->aux->verified_insns = env->insn_processed;
 
 	// ANDROID: Do not fail to load if log buffer passed in from userspace
 	// is too small. The bpf log logic is refactored in the 6.4 kernel
