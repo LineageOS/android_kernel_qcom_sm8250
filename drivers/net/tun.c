@@ -1749,7 +1749,7 @@ static struct sk_buff *tun_build_skb(struct tun_struct *tun,
 			len = xdp.data_end - xdp.data;
 			break;
 		default:
-			bpf_warn_invalid_xdp_action(act);
+			bpf_warn_invalid_xdp_action(tun->dev, xdp_prog, act);
 			/* fall through */
 		case XDP_ABORTED:
 			trace_xdp_exception(tun->dev, xdp_prog, act);

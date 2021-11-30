@@ -1127,7 +1127,7 @@ static bool qede_rx_xdp(struct qede_dev *edev,
 		return false;
 
 	default:
-		bpf_warn_invalid_xdp_action(act);
+		bpf_warn_invalid_xdp_action(edev->ndev, prog, act);
 		/* Fall through */
 	case XDP_ABORTED:
 		trace_xdp_exception(edev->ndev, prog, act);
