@@ -37,6 +37,7 @@
 #include <linux/compaction.h>
 #include <linux/device.h>
 #include <linux/rmap.h>
+#include <linux/module.h>
 
 #include <asm/tlbflush.h>
 
