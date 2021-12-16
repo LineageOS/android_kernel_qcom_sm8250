@@ -499,6 +499,13 @@ struct bpf_verifier_env {
 	u32 longest_mark_read_walk;
 	bpfptr_t fd_array;
 
+	/* bit mask to keep track of whether a register has been accessed
+	 * since the last time the function state was printed
+	 */
+	u32 scratched_regs;
+	/* Same as scratched_regs but for stack slots */
+	u64 scratched_stack_slots;
+
 	ANDROID_KABI_RESERVE(1);
 	ANDROID_KABI_RESERVE(2);
 };
