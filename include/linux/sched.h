@@ -1516,6 +1516,9 @@ struct task_struct {
 
 	/* 095444fad7e3 ("futex: Replace PF_EXITPIDONE with a state") */
 	ANDROID_KABI_USE(2, unsigned int futex_state);
+#ifdef CONFIG_RETHOOK
+	struct llist_head               rethooks;
+#endif
 
 	/*
 	 * f9b0c6c556db ("futex: Add mutex around futex exit")
