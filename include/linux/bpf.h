@@ -2056,6 +2056,8 @@ static inline bool has_current_bpf_ctx(void)
 {
 	return !!current->bpf_ctx;
 }
+
+void notrace bpf_prog_inc_misses_counter(struct bpf_prog *prog);
 #else /* !CONFIG_BPF_SYSCALL */
 static inline struct bpf_prog *bpf_prog_get(u32 ufd)
 {
@@ -2277,6 +2279,10 @@ bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
 static inline bool has_current_bpf_ctx(void)
 {
 	return false;
+}
+
+static inline void bpf_prog_inc_misses_counter(struct bpf_prog *prog)
+{
 }
 #endif /* CONFIG_BPF_SYSCALL */
 
