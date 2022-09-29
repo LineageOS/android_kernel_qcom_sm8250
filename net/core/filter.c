@@ -5255,11 +5255,33 @@ static int __bpf_setsockopt(struct sock *sk, int level, int optname,
 		   sk->sk_prot->setsockopt == tcp_setsockopt) {
 		if (optname == TCP_CONGESTION) {
 			char name[TCP_CA_NAME_MAX];
+			struct tcp_sock *tp = tcp_sk(sk);
+
+			/* It stops this looping
+			 *
+			 * .init => bpf_setsockopt(tcp_cc) => .init =>
+			 * bpf_setsockopt(tcp_cc)" => .init => ....
+			 *
+			 * The second bpf_setsockopt(tcp_cc) is not allowed
+			 * in order to break the loop when both .init
+			 * are the same bpf prog.
+			 *
+			 * This applies even the second bpf_setsockopt(tcp_cc)
+			 * does not cause a loop.  This limits only the first
+			 * '.init' can call bpf_setsockopt(TCP_CONGESTION) to
+			 * pick a fallback cc (eg. peer does not support ECN)
+			 * and the second '.init' cannot fallback to
+			 * another.
+			 */
+			if (tp->bpf_chg_cc_inprogress)
+				return -EBUSY;
 
 			strncpy(name, optval, min_t(long, optlen,
 						    TCP_CA_NAME_MAX-1));
 			name[TCP_CA_NAME_MAX-1] = 0;
+			tp->bpf_chg_cc_inprogress = 1;
 			ret = tcp_set_congestion_control(sk, name, false, true);
+			tp->bpf_chg_cc_inprogress = 0;
 		} else {
 			struct inet_connection_sock *icsk = inet_csk(sk);
 			struct tcp_sock *tp = tcp_sk(sk);
