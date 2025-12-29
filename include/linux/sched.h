@@ -943,6 +943,7 @@ struct task_struct {
 
 #ifdef CONFIG_TASKS_TRACE_RCU
 	int				trc_reader_nesting;
+	int				trc_reader_srcu_idx;
 	int				trc_ipi_to_cpu;
 	bool				trc_reader_need_end;
 	bool				trc_reader_checked;
