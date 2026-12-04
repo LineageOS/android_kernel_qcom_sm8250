@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0470bb_4b10a410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33857
+      },
+      "writtenOn": "2026-12-04T18:20:17Z",
+      "side": 1,
+      "message": "With this and I1c090bc263e459a438a997986eb33e0848d47ef8, 4.19 kernel can boot 17 QPR2 (24.2).\nTested on OnePlus 6T(fajita).",
+      "revId": "653738a124b94d18d1f8d4122b8f89a33b562ffe",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
