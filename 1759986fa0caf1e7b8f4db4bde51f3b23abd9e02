@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532441a0_06effa50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34491
+      },
+      "writtenOn": "2026-12-04T15:00:45Z",
+      "side": 1,
+      "message": "Backport upstream commit 2972e3050e35 (\"tracing: Make trace_marker{,_raw} stream-like\").\n\nOn 4.19, writing to /sys/kernel/tracing/trace_marker advances file-\u003ef_pos when tracing_on\u003d1, causing Android 17\u0027s zygote_next FD offset check to fail (\"Registry is out of sync\") and enter a crash loop when atrace is enabled.\n\nTest log: https://pastebin.com/5gyNmEnM",
+      "revId": "1759986fa0caf1e7b8f4db4bde51f3b23abd9e02",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
