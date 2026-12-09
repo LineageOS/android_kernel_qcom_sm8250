@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5e8254_a7dc076b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36786
+      },
+      "writtenOn": "2026-12-09T20:01:56Z",
+      "side": 1,
+      "message": "Hello Bruno, \n\nI\u0027ve been able to test on a real call just right now, and the microphone is working much better now. This fixes the issue https://github.com/LineageOS/issues/issues/195.",
+      "revId": "361faca75149dd6f14173edce867aeec55f1748a",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
