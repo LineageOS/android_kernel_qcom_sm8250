@@ -276,10 +276,7 @@ enum bpf_type_flag {
 	/* PTR may be NULL. */
 	PTR_MAYBE_NULL		= BIT(0 + BPF_BASE_TYPE_BITS),
 
-	/* MEM is read-only. */
-	MEM_RDONLY		= BIT(1 + BPF_BASE_TYPE_BITS),
-
-	__BPF_TYPE_LAST_FLAG	= MEM_RDONLY,
+	__BPF_TYPE_LAST_FLAG	= PTR_MAYBE_NULL,
 };
 
 /* Max number of base types. */
@@ -455,7 +452,8 @@ enum bpf_reg_type {
 	 * an explicit null check is required for this struct.
 	 */
 	PTR_TO_MEM,		 /* reg points to valid memory region */
-	PTR_TO_BUF,		 /* reg points to a read/write buffer */
+	PTR_TO_RDONLY_BUF,	 /* reg points to a readonly buffer */
+	PTR_TO_RDWR_BUF,	 /* reg points to a read/write buffer */
 	PTR_TO_PERCPU_BTF_ID,	 /* reg points to a percpu kernel variable */
 	__BPF_REG_TYPE_MAX,
 
