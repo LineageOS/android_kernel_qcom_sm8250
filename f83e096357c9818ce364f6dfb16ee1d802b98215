@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a821b386_5af43e1f",
+        "filename": "arch/arm64/configs/vendor/sdm845-perf_defconfig",
+        "patchSetId": 20
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-18T17:15:32Z",
+      "side": 0,
+      "message": "Keep this",
+      "revId": "f83e096357c9818ce364f6dfb16ee1d802b98215",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
