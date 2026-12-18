@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d664841_09619d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37711
+      },
+      "writtenOn": "2026-12-18T12:47:35Z",
+      "side": 1,
+      "message": "`FCM level 7` requires `CONFIG_HIDRAW\u003dy` for kernel v4.19 [LineageOS/android_kernel_configs](https://github.com/LineageOS/android_kernel_configs/blob/lineage-24.0/t/android-4.19/android-base.config#L74), but we deleted it in this commit. Should we keep this line?",
+      "revId": "9cdeb529d6a62806f1d2b98aed865b3452275229",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
