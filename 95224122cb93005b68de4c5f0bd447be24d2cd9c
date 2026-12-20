@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a686a1c1_6e0d2682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-20T15:57:59Z",
+      "side": 1,
+      "message": "This should have the topic sm8250-bpf-5.15.",
+      "revId": "95224122cb93005b68de4c5f0bd447be24d2cd9c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
